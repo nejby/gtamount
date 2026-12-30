@@ -64,6 +64,9 @@ public sealed class StreetProp : Component, Component.IDamageable
 	public bool Loose { get; internal set; }
 	public bool Smashed { get; internal set; }
 
+	/// What it has of its shape besides the pole, when that's been made afresh (<see cref="PropShapes"/>).
+	internal ModelCollider Top { get; set; }
+
 	/// A window that's been hit once.
 	public bool Cracked { get; internal set; }
 
@@ -402,7 +405,15 @@ public sealed class StreetProps : Component
 		if ( go.GetComponent<ModelCollider>() is { } collider )
 		{
 			collider.Static = false;
-			if ( post && Unplant( go, collider, point ) is { } middle ) centre = middle;
+			bool shaped = PropShapes.Has( go.Name );
+			if ( shaped ) centre = PropShapes.Middle( collider.Model );
+			if ( post && Unplant( go, collider, point ) is { } middle && !shaped ) centre = middle;
+			if ( shaped && !collider.Enabled )
+			{
+				prop.Top = go.AddComponent<ModelCollider>( false );
+				prop.Top.Model = PropShapes.Top( collider.Model );
+				prop.Top.Enabled = true;
+			}
 		}
 		var body = go.GetComponent<Rigidbody>( true ) ?? go.AddComponent<Rigidbody>();
 		body.MassOverride = prop.Mass;
@@ -544,7 +555,7 @@ public sealed class StreetProps : Component
 	{
 		var go = prop.GameObject;
 		// The collider is off while it moves: made afresh, or its shape stays lying where it fell.
-		var collider = go.GetComponent<ModelCollider>( true );
+		var collider = go.GetComponents<ModelCollider>( true ).FirstOrDefault( c => c != prop.Top );
 		if ( collider.IsValid() ) collider.Enabled = false;
 		if ( go.GetComponent<Rigidbody>( true ) is { } body )
 		{
@@ -552,6 +563,8 @@ public sealed class StreetProps : Component
 			body.Destroy();
 		}
 		go.GetComponent<CapsuleCollider>( true )?.Destroy();
+		prop.Top?.Destroy();
+		prop.Top = null;
 		go.WorldTransform = home;
 		if ( collider.IsValid() )
 		{

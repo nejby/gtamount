@@ -391,7 +391,7 @@ sealed class DffModelLoader : ResourceLoader<GTA3Mount>
 
 		var builder = Model.Builder.WithName( Path );
 		if ( parts.Count > 0 ) builder.AddMeshes( parts.ToArray() );
-		AddCollision( builder, collision );
+		if ( !PropShapes.Add( builder, ModelName ) ) AddCollision( builder, collision );
 		if ( Hull )
 		{
 			// Something a person can carry.

@@ -1,0 +1,54 @@
+{
+  "__guid": "2a8c092a-16dc-47f4-b96a-466b4bc89941",
+  "GameObjects": [
+    {
+      "__guid": "d35c963b-0aa3-4f04-b948-13cfff67e138",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Map",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.MapInstance",
+          "__guid": "d907a540-d37e-47a4-9f03-f96a3ad04909",
+          "__enabled": true,
+          "Flags": 0,
+          "__version": 1,
+          "EnableCollision": true,
+          "MapName": "mount://gta3/data/maps/liberty_city.scene",
+          "NoOrigin": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnMapLoaded": null,
+          "OnMapUnloaded": null,
+          "UseMapFromLaunch": false
+        }
+      ],
+      "Children": []
+    }
+  ],
+  "SceneProperties": {
+    "NetworkInterpolation": true,
+    "TimeScale": 1,
+    "WantsSystemScene": true,
+    "Metadata": {}
+  },
+  "ResourceVersion": 3,
+  "Title": "Liberty City (GTA III)",
+  "Description": "GTA III's whole city from the gta3 mount, for playtesting in Sandbox.",
+  "__references": [],
+  "__version": 3
+}

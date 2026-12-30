@@ -1,0 +1,4 @@
+# The .bat needs its Windows line endings, wherever it is downloaded.
+*.bat -text
+*.dll binary
+*_c binary

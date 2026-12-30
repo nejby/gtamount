@@ -1,0 +1,42 @@
+{
+  "Title": "gtamount",
+  "Type": "mount",
+  "Org": "local",
+  "OrgTitle": null,
+  "Ident": "gtamount",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": null,
+  "PublishUsedAssetsOnly": false,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": [
+    "gta3"
+  ],
+  "IsStandaloneOnly": false,
+  "AI": {
+    "EnableMcpCommunication": true
+  },
+  "Metadata": {
+    "Compiler": {
+      "RootNamespace": "Sandbox",
+      "Whitelist": false,
+      "DefineConstants": "SANDBOX;ADDON;GTA3_IN_GAME",
+      "NoWarn": "1701;1702;1591;"
+    },
+    "MaxPlayers": 64,
+    "MinPlayers": 1,
+    "TickRate": 50,
+    "GameNetworkType": "Multiplayer",
+    "MapSelect": "Unrestricted",
+    "MapList": [
+      "facepunch.flatgrass"
+    ],
+    "RankType": "None",
+    "PerMapRanking": false,
+    "LeaderboardType": "None",
+    "CsProjName": "",
+    "StartupScene": "scenes/minimal.scene",
+    "ParentPackage": "facepunch.sandbox"
+  }
+}
